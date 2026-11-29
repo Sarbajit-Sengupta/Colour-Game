@@ -14,8 +14,11 @@ started = False
 
 # function that will start the game.
 def startGame(event):
-    global started
+    global started, score, timeleft
     if not started:
+        score = 0
+        timeleft = 30
+        timeLabel.config(text="Time left: 30")
         started = True
         e.delete(0, tkinter.END)
         nextColour()
@@ -58,7 +61,7 @@ def nextColour():
 
 # Countdown timer function
 def countdown():
-    global timeleft
+    global timeleft, started
 
     # if a game is in play
     if timeleft > 0:
@@ -69,8 +72,11 @@ def countdown():
         timeLabel.config(text="Time left: "
                               + str(timeleft))
 
-        # run the function again after 1 second.
-        timeLabel.after(1000, countdown)
+        if timeleft:
+            timeLabel.after(1000, countdown)
+        else:
+            started = False
+            scoreLabel.config(text=f"Score: {score} — press Enter to play again")
 
 
 # Driver Code
